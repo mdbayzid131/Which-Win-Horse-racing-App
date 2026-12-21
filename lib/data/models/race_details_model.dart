@@ -138,6 +138,7 @@ class RaceEntry {
   final String? trainerName;
   final String? ownerName;
   final double? weight;
+  final String? weightStr;
   final int? draw;
   final int? number;
   final String? form;
@@ -158,6 +159,7 @@ class RaceEntry {
   final double? normalizedScore;
   final int? rank;
   final String? category;
+  // Core win probability fields
   final double? winProb;
   final double? winOddsFair;
   final double? placeProb;
@@ -168,6 +170,7 @@ class RaceEntry {
   final double? drawBiasScore;
   final double? jockeyFormScore;
   final double? trainerFormScore;
+  // AI fields
   final int? aiSelectionRank;
   final String? aiConfidence;
   final double? aiConfidenceScore;
@@ -186,6 +189,7 @@ class RaceEntry {
     this.trainerName,
     this.ownerName,
     this.weight,
+    this.weightStr,
     this.draw,
     this.number,
     this.form,

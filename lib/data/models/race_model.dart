@@ -43,6 +43,9 @@ class RaceModel {
     this.hasPredictions,
   });
 
+  /// Returns the best available surface label: prefer trackType, fall back to surface.
+  String get surfaceLabel => trackType ?? surface ?? 'N/A';
+
   factory RaceModel.fromJson(Map<String, dynamic> json) {
     return RaceModel(
       id: json['id']?.toString(),
