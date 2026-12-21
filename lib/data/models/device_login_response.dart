@@ -45,10 +45,10 @@ class UserDevice {
 
   factory UserDevice.fromJson(Map<String, dynamic> json) {
     return UserDevice(
-      id: json['id'],
-      deviceId: json['deviceId'],
-      role: json['role'],
-      language: json['language'],
+      id: json['id']?.toString(),
+      deviceId: json['deviceId']?.toString(),
+      role: json['role']?.toString(),
+      language: json['language']?.toString(),
       subscription: json['subscription'] != null
           ? SubscriptionDevice.fromJson(json['subscription'])
           : null,
@@ -60,16 +60,24 @@ class SubscriptionDevice {
   final String? id;
   final String? plan;
   final bool? isActive;
+  final String? startDate;
   final String? endDate;
 
-  SubscriptionDevice({this.id, this.plan, this.isActive, this.endDate});
+  SubscriptionDevice({
+    this.id,
+    this.plan,
+    this.isActive,
+    this.startDate,
+    this.endDate,
+  });
 
   factory SubscriptionDevice.fromJson(Map<String, dynamic> json) {
     return SubscriptionDevice(
-      id: json['id'],
-      plan: json['plan'],
-      isActive: json['isActive'],
-      endDate: json['endDate'],
+      id: json['id']?.toString(),
+      plan: json['plan']?.toString(),
+      isActive: json['isActive'] as bool?,
+      startDate: json['startDate']?.toString(),
+      endDate: json['endDate']?.toString(),
     );
   }
 }

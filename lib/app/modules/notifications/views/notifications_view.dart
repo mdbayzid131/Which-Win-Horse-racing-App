@@ -11,23 +11,17 @@ class NotificationsView extends GetView<NotificationsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: const Color(0xFF121212),
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Row(
-            children: [
-              Icon(Icons.arrow_back_ios, color: Colors.white, size: 16.sp),
-              Text('Back', style: TextStyle(color: Colors.white, fontSize: 14.sp)),
-            ],
-          ),
+          icon: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20.sp),
           onPressed: () => Get.back(),
         ),
-        leadingWidth: 80.w,
         title: Text(
-          'Notifications',
+          'notifications'.tr,
           style: TextStyle(
             color: Colors.white,
             fontSize: 18.sp,
@@ -40,9 +34,9 @@ class NotificationsView extends GetView<NotificationsController> {
               return TextButton(
                 onPressed: () => controller.markAllAsRead(),
                 child: Text(
-                  'Mark all read',
+                  'mark_all_read'.tr,
                   style: TextStyle(
-                    color: const Color(0xFF4DB6AC),
+                    color: const Color(0xFF2DD4BF),
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
                   ),
@@ -57,62 +51,66 @@ class NotificationsView extends GetView<NotificationsController> {
           child: Container(color: Colors.white12, height: 1.h),
         ),
       ),
-      body: Obx(() {
-        if (controller.isLoading.value && controller.notificationList.isEmpty) {
-          return const Center(
-            child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF4DB6AC)),
-            ),
-          );
-        }
+      body: SafeArea(
+        top: false,
+        bottom: true,
+        child: Obx(() {
+          if (controller.isLoading.value && controller.notificationList.isEmpty) {
+            return const Center(
+              child: CircularProgressIndicator(
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2DD4BF)),
+              ),
+            );
+          }
 
-        if (controller.notificationList.isEmpty) {
-          return RefreshIndicator(
-            onRefresh: () => controller.fetchNotifications(isRefresh: true),
-            color: const Color(0xFF4DB6AC),
-            backgroundColor: const Color(0xFF0F1419),
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                SizedBox(height: 200.h),
-                Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.notifications_off_outlined, color: Colors.white24, size: 64.sp),
-                      SizedBox(height: 16.h),
-                      Text(
-                        'No notifications yet',
-                        style: TextStyle(color: Colors.white38, fontSize: 16.sp),
-                      ),
-                    ],
+          if (controller.notificationList.isEmpty) {
+            return RefreshIndicator(
+              onRefresh: () => controller.fetchNotifications(isRefresh: true),
+              color: const Color(0xFF2DD4BF),
+              backgroundColor: const Color(0xFF0F1419),
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                children: [
+                  SizedBox(height: 200.h),
+                  Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.notifications_off_outlined, color: Colors.white24, size: 64.sp),
+                        SizedBox(height: 16.h),
+                        Text(
+                          'no_notifications'.tr,
+                          style: TextStyle(color: Colors.white38, fontSize: 16.sp),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
+            );
+          }
+
+          return RefreshIndicator(
+            onRefresh: () => controller.fetchNotifications(isRefresh: false),
+            color: const Color(0xFF2DD4BF),
+            backgroundColor: const Color(0xFF0F1419),
+            child: ListView.builder(
+              padding: EdgeInsets.all(16.w),
+              itemCount: controller.notificationList.length,
+              itemBuilder: (context, index) {
+                final notificationModel = controller.notificationList[index];
+                return _buildNotificationCard(notificationModel);
+              },
             ),
           );
-        }
-
-        return RefreshIndicator(
-          onRefresh: () => controller.fetchNotifications(isRefresh: false),
-          color: const Color(0xFF4DB6AC),
-          backgroundColor: const Color(0xFF0F1419),
-          child: ListView.builder(
-            padding: EdgeInsets.all(16.w),
-            itemCount: controller.notificationList.length,
-            itemBuilder: (context, index) {
-              final notificationModel = controller.notificationList[index];
-              return _buildNotificationCard(notificationModel);
-            },
-          ),
-        );
-      }),
+        }),
+      ),
     );
   }
 
   Widget _buildNotificationCard(NotificationModel notificationModel) {
     final isRead = notificationModel.isRead ?? true;
-    
+
     String timeString = '';
     if (notificationModel.createdAt != null) {
       try {
@@ -136,7 +134,7 @@ class NotificationsView extends GetView<NotificationsController> {
           color: isRead ? const Color(0xFF0F1419) : const Color(0xFF161E26),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: isRead ? Colors.white12 : const Color(0xFF4DB6AC).withValues(alpha: 0.3),
+            color: isRead ? Colors.white12 : const Color(0xFF2DD4BF).withValues(alpha: 0.3),
             width: isRead ? 1.0 : 1.5,
           ),
           boxShadow: [
@@ -164,8 +162,8 @@ class NotificationsView extends GetView<NotificationsController> {
                             Colors.white10,
                           ]
                         : [
-                            const Color(0xFF4DB6AC),
-                            const Color(0xFF4DB6AC).withValues(alpha: 0.5),
+                            const Color(0xFF2DD4BF),
+                            const Color(0xFF2DD4BF).withValues(alpha: 0.5),
                           ],
                   ),
                 ),
@@ -181,7 +179,7 @@ class NotificationsView extends GetView<NotificationsController> {
                         children: [
                           Expanded(
                             child: Text(
-                              notificationModel.title ?? '',
+                              notificationModel.displayTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -197,7 +195,7 @@ class NotificationsView extends GetView<NotificationsController> {
                       ),
                       SizedBox(height: 8.h),
                       Text(
-                        notificationModel.message ?? '',
+                        notificationModel.displayMessage,
                         style: TextStyle(
                           color: isRead ? Colors.white70 : Colors.white,
                           fontSize: 14.sp,

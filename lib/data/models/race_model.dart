@@ -7,8 +7,8 @@ class RaceModel {
   final String? location;
   final String? country;
   final String? trackType;
-  final String? surface;         // more reliable than trackType (Turf/Sand)
-  final String? raceType;        // Flat/Jump
+  final String? surface;
+  final String? raceType;
   final String? distance;
   final String? prize;
   final String? status;
@@ -16,8 +16,9 @@ class RaceModel {
   final String? predictionMessage;
   final int? riskRate;
   final int? entriesCount;
-  final int? fieldSize;          // total horses in field
-  final bool? hasPredictions;    // true when AI scores are ready
+  final int? fieldSize;
+  final String? ageBand;
+  final bool? hasPredictions;
 
   RaceModel({
     this.id,
@@ -38,6 +39,7 @@ class RaceModel {
     this.riskRate,
     this.entriesCount,
     this.fieldSize,
+    this.ageBand,
     this.hasPredictions,
   });
 
@@ -46,25 +48,38 @@ class RaceModel {
 
   factory RaceModel.fromJson(Map<String, dynamic> json) {
     return RaceModel(
-      id: json['id'],
-      externalId: json['externalId'],
-      name: json['name'],
-      date: json['date'],
-      time: json['time'],
-      location: json['location'],
-      country: json['country'],
-      trackType: json['trackType'],
-      surface: json['surface'],
-      raceType: json['raceType'],
-      distance: json['distance'],
-      prize: json['prize'],
-      status: json['status'],
-      tahmin1X: json['tahmin1X'],
-      predictionMessage: json['predictionMessage'],
-      riskRate: json['riskRate'],
-      entriesCount: json['_count']?['entries'],
-      fieldSize: json['fieldSize'],
-      hasPredictions: json['hasPredictions'],
+      id: json['id']?.toString(),
+      externalId: json['externalId']?.toString(),
+      name: json['name']?.toString() ?? 'N/A',
+      date: json['date']?.toString(),
+      time: json['time']?.toString() ?? 'N/A',
+      location: json['location']?.toString() ?? 'N/A',
+      country: json['country']?.toString() ?? 'N/A',
+      trackType: json['trackType']?.toString() ?? json['surface']?.toString() ?? 'N/A',
+      surface: json['surface']?.toString() ?? json['trackType']?.toString() ?? 'N/A',
+      raceType: json['raceType']?.toString() ?? 'N/A',
+      distance: json['distance']?.toString() ?? 'N/A',
+      prize: json['prize']?.toString() ?? 'N/A',
+      status: json['status']?.toString() ?? 'N/A',
+      tahmin1X: json['tahmin1X']?.toString() ?? 'N/A',
+      predictionMessage: json['predictionMessage']?.toString(),
+      riskRate: json['riskRate'] != null
+          ? int.tryParse(json['riskRate'].toString())
+          : null,
+      entriesCount: json['entriesCount'] != null
+          ? int.tryParse(json['entriesCount'].toString())
+          : (json['_count'] != null && json['_count']['entries'] != null
+              ? int.tryParse(json['_count']['entries'].toString())
+              : (json['fieldSize'] != null
+                  ? int.tryParse(json['fieldSize'].toString())
+                  : null)),
+      fieldSize: json['fieldSize'] != null
+          ? int.tryParse(json['fieldSize'].toString())
+          : (json['_count'] != null && json['_count']['entries'] != null
+              ? int.tryParse(json['_count']['entries'].toString())
+              : null),
+      ageBand: json['ageBand']?.toString(),
+      hasPredictions: json['hasPredictions'] as bool?,
     );
   }
 
@@ -88,6 +103,7 @@ class RaceModel {
       'riskRate': riskRate,
       '_count': {'entries': entriesCount},
       'fieldSize': fieldSize,
+      'ageBand': ageBand,
       'hasPredictions': hasPredictions,
     };
   }

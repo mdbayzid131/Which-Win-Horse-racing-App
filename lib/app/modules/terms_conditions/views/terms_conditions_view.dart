@@ -10,23 +10,17 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: const Color(0xFF121212),
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: const Color(0xFF121212),
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Row(
-            children: [
-              Icon(Icons.arrow_back_ios, color: Colors.white, size: 16.sp),
-              Text('Back', style: TextStyle(color: Colors.white, fontSize: 14.sp)),
-            ],
-          ),
+          icon: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 20.sp),
           onPressed: () => Get.back(),
         ),
-        leadingWidth: 80.w,
         title: Text(
-          'Terms and Conditions',
+          'terms_conditions'.tr,
           style: TextStyle(
             color: Colors.white,
             fontSize: 18.sp,
@@ -38,11 +32,14 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
           child: Container(color: Colors.white12, height: 1.h),
         ),
       ),
-      body: Obx(() {
+      body: SafeArea(
+        top: false,
+        bottom: true,
+        child: Obx(() {
         if (controller.isLoading.value) {
           return const Center(
             child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF4DB6AC)),
+              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2DD4BF)),
             ),
           );
         }
@@ -55,19 +52,19 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
                 Icon(Icons.error_outline, color: Colors.white24, size: 60.sp),
                 SizedBox(height: 16.h),
                 Text(
-                  'Failed to load terms and conditions',
+                  'failed_load_terms'.tr,
                   style: TextStyle(color: Colors.white70, fontSize: 16.sp),
                 ),
                 SizedBox(height: 24.h),
                 ElevatedButton(
                   onPressed: () => controller.fetchTerms(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4DB6AC),
+                    backgroundColor: const Color(0xFF2DD4BF),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.r),
                     ),
                   ),
-                  child: Text('Retry', style: TextStyle(color: Colors.black, fontSize: 14.sp)),
+                  child: Text('retry'.tr, style: TextStyle(color: Colors.black, fontSize: 14.sp)),
                 ),
               ],
             ),
@@ -146,6 +143,7 @@ class TermsConditionsView extends GetView<TermsConditionsController> {
           ),
         );
       }),
+    ),
     );
   }
 }

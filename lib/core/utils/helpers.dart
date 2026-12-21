@@ -9,6 +9,35 @@ enum SnackBarType { success, error, info, warning, secondary }
 /// ===================== HELPERS =====================
 /// Common utility functions used across the app.
 class Helpers {
+  /// Parse time string (e.g. "1:53", "13:53", "3:36", "5:51") into minutes from midnight
+  static int parseRaceMinutes(String? t) {
+    if (t == null || t.isEmpty) return 0;
+    final clean = t.trim().replaceAll(RegExp(r'[^\d:]'), '');
+    final parts = clean.split(':');
+    if (parts.isEmpty) return 0;
+    int h = int.tryParse(parts[0]) ?? 0;
+    final m = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
+    // In horse racing, afternoon times like 1:53, 2:28, 3:36, 4:11, 5:51 are 13:53, 14:28, etc.
+    if (h > 0 && h < 8) h += 12;
+    return h * 60 + m;
+  }
+
+  /// Sorts a list of RaceModel items chronologically by race time
+  static List<dynamic> sortRacesChronologically(List<dynamic> list) {
+    final sorted = List<dynamic>.from(list);
+    sorted.sort((a, b) {
+      final aTime = a.time as String?;
+      final bTime = b.time as String?;
+      final aMin = parseRaceMinutes(aTime);
+      final bMin = parseRaceMinutes(bTime);
+      if (aMin != bMin) return aMin.compareTo(bMin);
+      final aName = (a.name as String?) ?? '';
+      final bName = (b.name as String?) ?? '';
+      return aName.compareTo(bName);
+    });
+    return sorted;
+  }
+
   Helpers._();
 
   // ──────────────────── TIME FORMATTING ────────────────────
@@ -44,6 +73,45 @@ class Helpers {
     final mins = ((seconds % 3600) ~/ 60).toString().padLeft(2, '0');
     final secs = (seconds % 60).toString().padLeft(2, '0');
     return '$hours:$mins:$secs';
+  }
+
+  // ──────────────────── CURRENCY FORMATTING ────────────────────
+
+  /// Format number as currency (e.g. 125000 → "$125,000" or "$125,000.00")
+  static String formatCurrency(num amount, {String symbol = '\$', int decimals = 0}) {
+    final formatted = amount.toStringAsFixed(decimals).replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+      (m) => '${m[1]},',
+    );
+    return '$symbol$formatted';
+  }
+
+  // ──────────────────── WEIGHT FORMATTING ────────────────────
+
+  /// Format weight supporting both kg and lbs (e.g. 130 lbs → "59 kg (130 lbs)" or "59 kg")
+  static String formatWeight(num? weight, {bool showBoth = false}) {
+    if (weight == null || weight <= 0) return 'N/A';
+    final double raw = weight.toDouble();
+    final double kg = raw > 90 ? (raw / 2.20462) : raw;
+    final int lbs = raw > 90 ? raw.round() : (raw * 2.20462).round();
+
+    if (showBoth) {
+      return '${kg.toStringAsFixed(0)} kg ($lbs lbs)';
+    }
+    return '${kg.toStringAsFixed(0)} kg';
+  }
+
+  /// Get weight in KG
+  static String formatWeightKg(num? weight) {
+    return formatWeight(weight, showBoth: false);
+  }
+
+  /// Get weight in LBS
+  static String formatWeightLbs(num? weight) {
+    if (weight == null || weight <= 0) return 'N/A';
+    final double raw = weight.toDouble();
+    final int lbs = raw > 90 ? raw.round() : (raw * 2.20462).round();
+    return '$lbs lbs';
   }
 
   // ──────────────────── LOGGING ────────────────────
