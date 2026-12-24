@@ -82,9 +82,10 @@ class BulletinTabContent extends GetView<RaceDetailsController> {
         final result = sortedResults[index];
         final matchingEntry = entries.firstWhereOrNull(
           (e) =>
-              e.horseId == result.horse?.id ||
-              e.horse?.name?.toLowerCase() ==
-                  result.horse?.name?.toLowerCase(),
+              (result.horse?.id != null && e.horseId == result.horse?.id) ||
+              (result.horse?.name != null &&
+                  e.horse?.name?.toLowerCase() ==
+                      result.horse?.name?.toLowerCase()),
         );
 
         return ResultHorseCard(

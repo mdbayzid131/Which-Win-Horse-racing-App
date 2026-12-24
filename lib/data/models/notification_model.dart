@@ -46,7 +46,7 @@ class NotificationModel {
     } else {
       if (title != null) {
         if (title!.contains('Hoş Geldiniz') || title!.contains('Ücretsiz Deneme')) {
-          return '🎉 Welcome! Your 7-Day Free Trial Has Started';
+          return '🎉 Welcome! Your 3-Day Free Trial Has Started';
         }
         if (title!.contains('Aktif Edildi')) {
           return 'Subscription Activated';
