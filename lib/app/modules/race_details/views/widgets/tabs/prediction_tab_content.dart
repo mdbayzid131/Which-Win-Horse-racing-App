@@ -34,15 +34,20 @@ class PredictionTabContent extends GetView<RaceDetailsController> {
       final rank = entry.rank ?? (i + 1);
       final rawScore = entry.rawScore ?? entry.horsePower ?? 0.0;
 
+      final normScore = entry.normalizedScore ?? 0.0;
+      final winProb = entry.winProb ?? 0.0;
+      final clothNum = entry.number ?? 0;
+      final drawNum = entry.draw ?? 0;
+
       double score;
-      if (entry.normalizedScore != null && entry.normalizedScore! > 0) {
-        score = entry.normalizedScore!.clamp(0.0, 100.0);
+      if (normScore > 0) {
+        score = normScore.clamp(0.0, 100.0);
       } else if (topFieldScore > 0 && rawScore > 0) {
         score = (i == 0)
             ? 100.0
             : ((rawScore / topFieldScore) * 100.0).clamp(0.0, 99.0);
-      } else if (entry.winProb != null && entry.winProb! > 0) {
-        score = (entry.winProb! * 100.0).clamp(0.0, 100.0);
+      } else if (winProb > 0) {
+        score = (winProb * 100.0).clamp(0.0, 100.0);
       } else {
         score = 0.0;
       }
@@ -53,9 +58,9 @@ class PredictionTabContent extends GetView<RaceDetailsController> {
           'entry': entry,
           'rank': rank,
           'score': score,
-          'clothNo': (entry.number != null && entry.number! > 0)
-            ? entry.number!
-            : ((entry.draw != null && entry.draw! > 0) ? entry.draw! : rank),
+          'clothNo': (clothNum > 0)
+            ? clothNum
+            : ((drawNum > 0) ? drawNum : rank),
           'name': entry.horse?.name ?? 'Unknown Horse',
         });
       }

@@ -140,37 +140,6 @@ class RaceBulletinView extends GetView<RaceBulletinController> {
           );
         }),
       ),
-      body: Obx(() {
-        if (controller.isLoading.value) {
-          return const Center(
-            child: CircularProgressIndicator(color: Color(0xFF4DB6AC)),
-          );
-        }
-
-        final entries = controller.raceDetails.value?.entries ?? [];
-        final race = controller.race.value;
-
-        if (entries.isEmpty) {
-          return Center(
-            child: Text(
-              'No entries available',
-              style: TextStyle(color: Colors.white38, fontSize: 16.sp),
-            ),
-          );
-        }
-
-        return ListView.builder(
-          padding: EdgeInsets.all(16.w),
-          itemCount: entries.length,
-          itemBuilder: (context, index) {
-            final entry = entries[index];
-            return GestureDetector(
-              onTap: () => Get.toNamed(AppRoutes.RACE_ANALYSIS),
-              child: _buildRaceItem(index + 1, entry, race),
-            );
-          },
-        );
-      }),
     );
   }
 

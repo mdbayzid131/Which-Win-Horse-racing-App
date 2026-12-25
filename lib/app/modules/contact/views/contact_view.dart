@@ -336,16 +336,23 @@ class ContactView extends GetView<ContactController> {
   }
 
   Future<void> _openSocialLink(String platform) async {
-    if (platform == 'Instagram') {
-      const url = 'https://www.instagram.com/whichwin.horcerace/';
-      final uri = Uri.parse(url);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      } else {
-        CustomSnackBar.error('Could not launch $url');
-      }
-    } else {
+    const urls = <String, String>{
+      'Instagram': 'https://www.instagram.com/whichwin.horserace',
+      'Facebook': 'https://www.facebook.com/profile.php?id=61597901870299',
+      'YouTube': 'https://www.youtube.com/@WhichWinHorseRace',
+    };
+
+    final url = urls[platform];
+    if (url == null) {
       CustomSnackBar.success('Opening $platform support...');
+      return;
+    }
+
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      CustomSnackBar.error('Could not launch $url');
     }
   }
 }

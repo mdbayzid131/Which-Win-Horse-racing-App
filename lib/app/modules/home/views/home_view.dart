@@ -545,14 +545,16 @@ class HomeView extends GetView<HomeController> {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF10B981).withValues(alpha: 0.35),
+                color: Colors.white.withValues(alpha: 0.25),
                 blurRadius: 8,
                 spreadRadius: 1,
               ),
             ],
           ),
-          child: ClipOval(
-            child: Image.asset('assets/200x200bb-75.webp', fit: BoxFit.cover),
+          child: Icon(
+            Icons.sports_soccer,
+            color: Colors.white,
+            size: 24.sp,
           ),
         ),
       ),

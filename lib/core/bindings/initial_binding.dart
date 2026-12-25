@@ -5,6 +5,7 @@ import 'package:which_win/core/services/connectivity_service.dart';
 import 'package:which_win/core/services/api_client.dart';
 import 'package:which_win/core/services/storage_service.dart';
 import 'package:which_win/core/services/user_service.dart';
+import 'package:which_win/core/services/revenuecat_service.dart';
 import 'package:which_win/data/repositories/auth_repository.dart';
 import 'package:which_win/data/repositories/race_repository.dart';
 import 'package:which_win/data/repositories/notification_repository.dart';
@@ -17,6 +18,7 @@ class InitialBinding extends Bindings {
     // Initialize core services
     Get.put(StorageService(), permanent: true);
     Get.put(UserService(), permanent: true);
+    Get.put(RevenueCatService(), permanent: true);
     Get.put(ApiClient(), permanent: true);
 
     // Repositories
