@@ -47,7 +47,7 @@ class SubscriptionController extends GetxController {
           : prodId.contains('month')
               ? '1 Month'
               : '1 Week';
-    } else if (userService.isPremium.value) {
+    } else if (userService.isPremium.value && !userService.isTrial) {
       isSubscribed.value = true;
       activeProductId.value = userService.subscriptionId.value;
       activePlanName.value = userService.subscriptionPlan.value.isNotEmpty
