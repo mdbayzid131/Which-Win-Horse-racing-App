@@ -4,6 +4,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:which_win/app/routes/app_pages.dart';
 import 'package:which_win/config/constants/storage_constants.dart';
 import 'package:which_win/core/services/push_notification_service.dart';
+import 'package:which_win/core/services/revenuecat_service.dart';
 import 'package:which_win/core/services/storage_service.dart';
 import 'package:which_win/core/services/user_service.dart';
 import 'package:which_win/core/utils/device_helper.dart';
@@ -63,7 +64,12 @@ class SplashScreenController extends GetxController {
             'Global UserService updated: isPremium=$premiumActive, plan=${sub?.plan}, endDate=${sub?.endDate}',
           );
           
-          // 3.1 Safely register push notification token with backend
+          // 3.1 Sync RevenueCat entitlement so active Store subscribers never get overwritten by expired server trial
+          if (Get.isRegistered<RevenueCatService>()) {
+            await RevenueCatService.to.refreshCustomerInfo(force: true);
+          }
+
+          // 3.2 Safely register push notification token with backend
           await _registerPushToken();
         } else {
           Helpers.error('Device login response missing token');

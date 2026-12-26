@@ -1,3 +1,4 @@
+import 'package:which_win/core/utils/country_helper.dart';
 import 'package:which_win/core/utils/helpers.dart';
 import 'package:which_win/core/controllers/language_controller.dart';
 import 'package:flutter/material.dart';
@@ -786,10 +787,10 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _buildLiveRaceCard(RaceModel race) {
-    final String country = race.country ?? 'Unknown';
+    final String country = CountryHelper.getLocalizedName(race.country ?? 'Unknown');
     final String raceName = race.name ?? 'Race';
     final String location = race.location ?? 'Unknown Course';
-    final String flagCode = _getFlagCode(country);
+    final String flagCode = CountryHelper.getFlagCode(race.country ?? 'Unknown');
     final String time = race.time ?? '';
     final String distance = race.distance ?? '';
     final String trackType = race.trackType ?? 'Turf';
@@ -1362,27 +1363,6 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  String _getFlagCode(String country) {
-    final c = country.trim().toLowerCase();
-    if (c == 'united kingdom' || c == 'uk' || c == 'great britain' || c == 'gb') {
-      return 'gb';
-    }
-    if (c == 'france' || c == 'fr') return 'fr';
-    if (c == 'turkey' || c == 'tr' || c == 'türkiye') return 'tr';
-    if (c == 'united states' || c == 'usa' || c == 'us') return 'us';
-    if (c == 'ireland' || c == 'ire' || c == 'ie') return 'ie';
-    if (c == 'australia' || c == 'aus' || c == 'au') return 'au';
-
-    if (c.contains('kingdom') || c.contains('britain')) return 'gb';
-    if (c.contains('france')) return 'fr';
-    if (c.contains('turkey') || c.contains('türkiye')) return 'tr';
-    if (c.contains('states') || c.contains('america')) return 'us';
-    if (c.contains('ireland')) return 'ie';
-    if (c.contains('australia')) return 'au';
-
-    return 'gb';
-  }
-
   String _getTranslatedOption(String option) {
     switch (option.toLowerCase()) {
       case 'all':
@@ -1541,33 +1521,9 @@ class _RaceMeetingCardState extends State<RaceMeetingCard> {
     }
   }
 
-  String _getFlagCode(String country) {
-    final c = country.trim().toLowerCase();
-    if (c == 'united kingdom' ||
-        c == 'uk' ||
-        c == 'great britain' ||
-        c == 'gb') {
-      return 'gb';
-    }
-    if (c == 'france' || c == 'fr') return 'fr';
-    if (c == 'turkey' || c == 'tr' || c == 'türkiye') return 'tr';
-    if (c == 'united states' || c == 'usa' || c == 'us') return 'us';
-    if (c == 'ireland' || c == 'ire' || c == 'ie') return 'ie';
-    if (c == 'australia' || c == 'aus' || c == 'au') return 'au';
-
-    if (c.contains('kingdom') || c.contains('britain')) return 'gb';
-    if (c.contains('france')) return 'fr';
-    if (c.contains('turkey') || c.contains('türkiye')) return 'tr';
-    if (c.contains('states') || c.contains('america')) return 'us';
-    if (c.contains('ireland')) return 'ie';
-    if (c.contains('australia')) return 'au';
-
-    return 'gb';
-  }
-
   @override
   Widget build(BuildContext context) {
-    final flagCode = _getFlagCode(widget.meeting.country);
+    final flagCode = CountryHelper.getFlagCode(widget.meeting.country);
     final isLive = widget.meeting.isLive;
 
     return Container(
@@ -1626,7 +1582,7 @@ class _RaceMeetingCardState extends State<RaceMeetingCard> {
                           child: Text(
                             widget.meeting.country.isEmpty
                                 ? 'Unknown'
-                                : widget.meeting.country,
+                                : CountryHelper.getLocalizedName(widget.meeting.country),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 15.sp,
